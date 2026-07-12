@@ -73,7 +73,7 @@ export default async function UnitDetailPage({
             Beranda
           </Link>
           <Icon name="chevron-right" className="h-4 w-4 opacity-50" />
-          <Link href="/#tipe" className="transition-colors hover:text-primary">
+          <Link href="/tipe" className="transition-colors hover:text-primary">
             Tipe Unit
           </Link>
           <Icon name="chevron-right" className="h-4 w-4 opacity-50" />
@@ -195,7 +195,7 @@ export default async function UnitDetailPage({
           </div>
           <div className="mt-10 text-center">
             <Button asChild variant="outline">
-              <Link href="/#tipe">
+              <Link href="/tipe">
                 <Icon name="chevron-left" className="h-4 w-4" />
                 Lihat Semua Tipe
               </Link>

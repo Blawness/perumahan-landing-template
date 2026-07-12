@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { content } from "@/config/content.config";
 
@@ -10,7 +11,7 @@ export function Footer(): React.ReactElement {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <a href="#hero" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-cream">
                 <Icon name="leaf" className="h-5 w-5" />
               </span>
@@ -18,7 +19,7 @@ export function Footer(): React.ReactElement {
                 {content.developer.logoText}
                 <span className="text-accent">.</span>
               </span>
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm text-white/60">
               {content.footer.about}
             </p>
@@ -43,12 +44,12 @@ export function Footer(): React.ReactElement {
             <ul className="mt-4 space-y-2 text-sm">
               {content.footer.columns[0]?.links.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="transition-colors hover:text-accent"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
