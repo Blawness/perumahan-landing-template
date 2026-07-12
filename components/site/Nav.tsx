@@ -21,6 +21,15 @@ export function Nav(): React.ReactElement {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -94,7 +103,7 @@ export function Nav(): React.ReactElement {
                 ? "border border-line bg-surface text-ink"
                 : "border border-white/30 bg-white text-primary",
             )}
-            aria-label="Buka menu"
+            aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
           >
             <Icon name={open ? "x" : "menu"} className="h-5 w-5" />

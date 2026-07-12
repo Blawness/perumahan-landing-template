@@ -171,8 +171,12 @@ select:focus-visible,
 }
 
 /* ============================ BUTTONS ============================ */
+/* These classes deliberately do NOT set `display`. The display mode comes from
+   the `inline-flex` utility in buttonVariants (components/ui/button.tsx), so a
+   caller can still override it with `hidden`/`flex` utilities — a `display`
+   here would win over Tailwind utilities on cascade order and silently break
+   `hidden sm:inline-flex`. */
 .btn-primary {
-  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
@@ -196,7 +200,6 @@ select:focus-visible,
 }
 
 .btn-wa {
-  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
@@ -218,7 +221,6 @@ select:focus-visible,
 }
 
 .btn-accent {
-  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
@@ -237,7 +239,6 @@ select:focus-visible,
 }
 
 .btn-ghost-light {
-  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
@@ -257,7 +258,6 @@ select:focus-visible,
 }
 
 .btn-soldout {
-  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
@@ -630,8 +630,8 @@ select:focus-visible,
 .social-ic {
   display: grid;
   place-items: center;
-  height: 2.25rem;
-  width: 2.25rem;
+  height: 2.5rem;
+  width: 2.5rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   transition:

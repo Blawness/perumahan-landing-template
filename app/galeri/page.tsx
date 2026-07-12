@@ -7,6 +7,7 @@ import { content } from "@/config/content.config";
 export const metadata: Metadata = {
   title: `Galeri & Denah — ${content.project.name}`,
   description: content.gallery.subtitle,
+  alternates: { canonical: "/galeri" },
 };
 
 export default function GaleriPage(): React.ReactElement {
@@ -14,12 +15,12 @@ export default function GaleriPage(): React.ReactElement {
     <main>
       <PageHeader
         eyebrow={content.gallery.eyebrow}
-        title="Lihat lebih dekat rumah impianmu."
+        title={content.gallery.title}
         subtitle={content.gallery.subtitle}
         parentLabel="Beranda"
         parentHref="/"
       />
-      <Gallery />
+      <Gallery showHeading={false} />
       <CtaForm />
     </main>
   );

@@ -407,8 +407,10 @@ export const content: SiteContent = contentSchema.parse({
         status: "soldout",
       },
     ],
+    /* The trailing CTA is rendered as a WhatsApp link right after this text,
+       so the footnote must not repeat it. */
     footnote:
-      "Harga belum termasuk PPN & biaya ajb. Promo DP ringan khusus tahap 1 — chat kami.",
+      "Harga belum termasuk PPN & biaya AJB. Promo DP ringan khusus tahap 1 —",
   },
   kpr: {
     eyebrow: "Simulasi KPR",
@@ -713,11 +715,29 @@ export const content: SiteContent = contentSchema.parse({
       { icon: "mail", label: "marketing@anara.co.id" },
       { icon: "clock", label: "Sales office: 08.00–17.00" },
     ],
+    /* Socials are rendered only when href is a real URL (see Footer). Leave a
+       platform out entirely rather than pointing it at a placeholder. */
     socials: [
-      { platform: "Instagram", href: "#", icon: "camera" },
-      { platform: "Facebook", href: "#", icon: "users" },
-      { platform: "YouTube", href: "#", icon: "play" },
-      { platform: "TikTok", href: "#", icon: "music-2" },
+      {
+        platform: "Instagram",
+        href: "https://instagram.com/anararesidence",
+        icon: "camera",
+      },
+      {
+        platform: "Facebook",
+        href: "https://facebook.com/anararesidence",
+        icon: "users",
+      },
+      {
+        platform: "YouTube",
+        href: "https://youtube.com/@anararesidence",
+        icon: "play",
+      },
+      {
+        platform: "TikTok",
+        href: "https://tiktok.com/@anararesidence",
+        icon: "music-2",
+      },
     ],
     copyright: "© {year} PT Anara Sinar Properti. Hak cipta dilindungi.",
     poweredBy: "Vorca Studio",

@@ -33,6 +33,9 @@ export function HeroParallax({ image }: { image: string }): React.ReactElement {
       <img
         src={image}
         alt="Tampak depan cluster"
+        /* LCP element: fetch it ahead of the other hero assets. */
+        fetchPriority="high"
+        decoding="async"
         className="hero-parallax h-full w-full scale-110 object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/55 to-primary-dark/30" />

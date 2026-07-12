@@ -4,31 +4,56 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { content } from "@/config/content.config";
 import { unitSlug } from "@/lib/slug";
+import { cn } from "@/lib/utils";
 import {
   buildInterestLink,
   buildUnitInquiryMessage,
+  buildWaitlistMessage,
   buildWhatsAppLink,
 } from "@/lib/whatsapp";
 
-export function UnitTypes(): React.ReactElement {
+/**
+ * `showHeading` lets a route that already introduces the section with a
+ * <PageHeader> drop the in-section heading — otherwise the same title and
+ * subtitle render twice on the page.
+ */
+export function UnitTypes({
+  showHeading = true,
+}: {
+  showHeading?: boolean;
+}): React.ReactElement {
   const { units } = content;
 
   return (
     <section id="tipe" className="bg-surface py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <Reveal className="text-center">
-          <p className="eyebrow-num center">
-            <span className="idx">02</span> {units.eyebrow}
-          </p>
-          <h2 className="section-title">{units.title}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted">{units.subtitle}</p>
-        </Reveal>
+        {showHeading ? (
+          <Reveal className="text-center">
+            <p className="eyebrow-num center">
+              <span className="idx">02</span> {units.eyebrow}
+            </p>
+            <h2 className="section-title">{units.title}</h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted">{units.subtitle}</p>
+          </Reveal>
+        ) : null}
 
-        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={cn(
+            "grid gap-7 md:grid-cols-2 lg:grid-cols-3",
+            showHeading && "mt-14",
+          )}
+        >
           {units.items.map((u, i) => {
             const soldout = u.status === "soldout";
             const waHref = soldout
-              ? "#"
+              ? buildWhatsAppLink(
+                  content.contact.whatsappNumber,
+                  buildWaitlistMessage({
+                    projectShortName: content.project.shortName,
+                    unitType: u.name,
+                    priceFrom: u.priceFrom,
+                  }),
+                )
               : buildWhatsAppLink(
                   content.contact.whatsappNumber,
                   buildUnitInquiryMessage({
@@ -86,12 +111,14 @@ export function UnitTypes(): React.ReactElement {
                   </Link>
                   {soldout ? (
                     <Button
+                      asChild
                       variant="soldout"
                       className="mt-5 w-full justify-center"
-                      disabled
                     >
-                      <Icon name="bell" className="h-4 w-4" />
-                      Daftar Waitlist
+                      <a href={waHref} target="_blank" rel="noopener">
+                        <Icon name="bell" className="h-4 w-4" />
+                        Daftar Waitlist
+                      </a>
                     </Button>
                   ) : (
                     <Button

@@ -38,6 +38,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# playwright (e2e test artifacts)
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright-cli/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

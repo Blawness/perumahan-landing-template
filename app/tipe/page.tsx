@@ -7,6 +7,7 @@ import { content } from "@/config/content.config";
 export const metadata: Metadata = {
   title: `Tipe Unit — ${content.project.name}`,
   description: content.units.subtitle,
+  alternates: { canonical: "/tipe" },
 };
 
 export default function TipePage(): React.ReactElement {
@@ -14,12 +15,12 @@ export default function TipePage(): React.ReactElement {
     <main>
       <PageHeader
         eyebrow={content.units.eyebrow}
-        title="Pilih rumah yang pas untuk keluarga."
+        title={content.units.title}
         subtitle={content.units.subtitle}
         parentLabel="Beranda"
         parentHref="/"
       />
-      <UnitTypes />
+      <UnitTypes showHeading={false} />
       <CtaForm />
     </main>
   );

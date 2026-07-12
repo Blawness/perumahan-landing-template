@@ -24,16 +24,22 @@ export function Footer(): React.ReactElement {
               {content.footer.about}
             </p>
             <div className="mt-5 flex gap-3">
-              {content.footer.socials.map((s) => (
-                <a
-                  key={s.platform}
-                  href={s.href}
-                  aria-label={s.platform}
-                  className="social-ic"
-                >
-                  <Icon name={s.icon as IconName} className="h-4 w-4" />
-                </a>
-              ))}
+              {/* Only render socials the client actually has: a placeholder
+                  href would ship a dead link on every page. */}
+              {content.footer.socials
+                .filter((s) => s.href.startsWith("http"))
+                .map((s) => (
+                  <a
+                    key={s.platform}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.platform}
+                    className="social-ic"
+                  >
+                    <Icon name={s.icon as IconName} className="h-4 w-4" />
+                  </a>
+                ))}
             </div>
           </div>
 
