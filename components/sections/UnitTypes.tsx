@@ -24,6 +24,9 @@ export function UnitTypes({
   showHeading?: boolean;
 }): React.ReactElement {
   const { units } = content;
+  /* Without the section's own h2, the cards would jump straight from the
+     page's h1 to an h3 and break heading order. */
+  const CardHeading = showHeading ? "h3" : "h2";
 
   return (
     <section id="tipe" className="bg-surface py-20 lg:py-28">
@@ -64,12 +67,20 @@ export function UnitTypes({
                   }),
                 );
             return (
-              <Reveal key={u.name} className="unit-card" index={i}>
+              <Reveal
+                key={u.name}
+                className="unit-card"
+                index={i}
+                /* The first card is above the fold and holds the LCP image:
+                   gating it behind the scroll reveal delayed LCP to 4.1s. */
+                immediate={i === 0}
+              >
                 <div className="unit-media">
                   <Image
                     src={u.image}
                     alt={`Interior ${u.name}`}
                     fill
+                    priority={i === 0}
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   />
                   <span
@@ -82,14 +93,14 @@ export function UnitTypes({
                 </div>
                 <div className="p-6">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-2xl font-700">
+                    <CardHeading className="font-display text-2xl font-700">
                       <Link
                         href={`/tipe/${unitSlug(u.name)}`}
                         className="transition-colors hover:text-primary"
                       >
                         {u.name}
                       </Link>
-                    </h3>
+                    </CardHeading>
                     <span className="text-xs font-600 text-muted">
                       {u.rooms}
                     </span>
@@ -150,7 +161,9 @@ export function UnitTypes({
             )}
             target="_blank"
             rel="noopener"
-            className="font-600 text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+            /* text-accent on a white surface falls below the AA contrast floor
+               for body text; the darker accent token clears it. */
+            className="font-600 text-accent-dark underline decoration-accent-dark/40 underline-offset-2 hover:decoration-accent-dark"
           >
             chat kami
           </a>

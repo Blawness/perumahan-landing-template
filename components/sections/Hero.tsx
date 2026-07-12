@@ -42,7 +42,7 @@ export function Hero(): React.ReactElement {
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Copy column */}
           <div className="max-w-2xl">
-            <Reveal>
+            <Reveal immediate>
               <span className="eyebrow-rule">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-600 uppercase tracking-widest text-white backdrop-blur">
                   <Icon name="map-pin" className="h-3.5 w-3.5 text-accent" />
@@ -82,7 +82,7 @@ export function Hero(): React.ReactElement {
               </div>
             </Reveal>
 
-            <Reveal className="mt-12 max-w-3xl" index={1}>
+            <Reveal immediate className="mt-12 max-w-3xl" index={1}>
               <div className="glass-bar rounded-2xl p-5 sm:p-6">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {hero.stats.map((s) => (
@@ -108,7 +108,7 @@ export function Hero(): React.ReactElement {
           </div>
 
           {/* Floating glass feature card (desktop) */}
-          <Reveal className="hidden lg:block" index={2}>
+          <Reveal immediate className="hidden lg:block" index={2}>
             <div className="float-card ml-auto w-full max-w-sm">
               <div className="glass-card overflow-hidden rounded-3xl">
                 <div className="relative h-44">

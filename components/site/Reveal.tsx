@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
 interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
   /** stagger index — sets --i for a staggered transition-delay */
   index?: number;
+  /**
+   * Render visible from the first paint instead of waiting for hydration and
+   * the IntersectionObserver. Use for anything above the fold: gating that
+   * content behind JS holds back the Largest Contentful Paint, which is what
+   * pushed the hero's LCP to 3.6s.
+   */
+  immediate?: boolean;
 }
 
 /**
@@ -18,12 +25,14 @@ export function Reveal({
   children,
   className,
   index = 0,
+  immediate = false,
   ...props
 }: RevealProps): React.ReactElement {
   const ref = React.useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = React.useState(false);
+  const [visible, setVisible] = React.useState(immediate);
 
   React.useEffect(() => {
+    if (immediate) return;
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
@@ -43,7 +52,7 @@ export function Reveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [immediate]);
 
   return (
     <div

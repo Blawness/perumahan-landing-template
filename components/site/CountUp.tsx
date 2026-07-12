@@ -27,7 +27,12 @@ export function CountUp({
   durationMs = 1400,
 }: CountUpProps): React.ReactElement {
   const ref = React.useRef<HTMLSpanElement | null>(null);
-  const [display, setDisplay] = React.useState(0);
+  /**
+   * Start at the final value, not 0: the server-rendered HTML then carries the
+   * real number, so visitors without JS (and crawlers) see "80%" rather than
+   * "0%". The count-up rewinds to 0 on mount, once we know JS is running.
+   */
+  const [display, setDisplay] = React.useState(value);
 
   React.useEffect(() => {
     const el = ref.current;
@@ -39,6 +44,7 @@ export function CountUp({
       setDisplay(value);
       return;
     }
+    setDisplay(0);
     let raf = 0;
     const io = new IntersectionObserver(
       (entries) => {

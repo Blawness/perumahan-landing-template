@@ -79,9 +79,11 @@ export function Footer(): React.ReactElement {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
+        {/* text-white/50 and /40 fell below the WCAG AA contrast floor on the
+            ink background. */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/70 sm:flex-row">
           <p>{copyright}</p>
-          <p className="text-white/40">
+          <p className="text-white/70">
             Powered by{" "}
             <span className="font-600 text-white/70">
               {content.footer.poweredBy}

@@ -828,6 +828,9 @@ select:focus-visible,
 }
 
 /* ---- Section index / eyebrow with number ---- */
+/* Small uppercase text at --color-accent misses the AA contrast floor on the
+   light surfaces these eyebrows sit on; the darker accent token clears it while
+   reading as the same brand colour. */
 .eyebrow-num {
   display: inline-flex;
   align-items: center;
@@ -836,14 +839,14 @@ select:focus-visible,
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
 }
 .eyebrow-num .idx {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 0.95rem;
-  color: var(--color-accent);
-  border: 1px solid var(--color-accent);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent-dark);
   border-radius: 999px;
   width: 1.9rem;
   height: 1.9rem;
