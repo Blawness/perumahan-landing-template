@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
@@ -65,10 +66,11 @@ export function UnitTypes({
             return (
               <Reveal key={u.name} className="unit-card" index={i}>
                 <div className="unit-media">
-                  <img
+                  <Image
                     src={u.image}
                     alt={`Interior ${u.name}`}
-                    loading="lazy"
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   />
                   <span
                     className={

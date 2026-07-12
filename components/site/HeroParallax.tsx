@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import * as React from "react";
 
 /**
@@ -30,13 +31,15 @@ export function HeroParallax({ image }: { image: string }): React.ReactElement {
 
   return (
     <div className="absolute inset-0 -z-10">
-      <img
+      <Image
+        ref={ref}
         src={image}
         alt="Tampak depan cluster"
-        /* LCP element: fetch it ahead of the other hero assets. */
-        fetchPriority="high"
-        decoding="async"
-        className="hero-parallax h-full w-full scale-110 object-cover"
+        fill
+        /* LCP element: preload it ahead of the other hero assets. */
+        priority
+        sizes="100vw"
+        className="hero-parallax scale-110 object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/55 to-primary-dark/30" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(201,111,74,0.25),transparent_55%)]" />

@@ -56,6 +56,16 @@ export function CtaForm(): React.ReactElement {
 
   const [sent, setSent] = React.useState(false);
 
+  /**
+   * Until this island hydrates, the submit button is live markup with no
+   * React handler attached: a tap lands as a native form submit that reloads
+   * the page and drops what the visitor typed. Hold the button disabled until
+   * the handler is actually there — on a slow connection this is the
+   * difference between a dead tap and a lead.
+   */
+  const [ready, setReady] = React.useState(false);
+  React.useEffect(() => setReady(true), []);
+
   function onSubmit(values: LeadFormValues) {
     const link = buildWhatsAppLink(
       content.contact.whatsappNumber,
@@ -188,6 +198,7 @@ export function CtaForm(): React.ReactElement {
                   variant="primary"
                   size="lg"
                   className="w-full justify-center"
+                  disabled={!ready}
                 >
                   <Icon name="send" className="h-5 w-5" />
                   Kirim via WhatsApp

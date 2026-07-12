@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/sections/Gallery";
@@ -93,11 +94,16 @@ export default async function UnitDetailPage({
       <section className="bg-depth">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
           <Reveal className="overflow-hidden rounded-3xl border border-line shadow-card">
-            <img
-              src={unit.image}
-              alt={`Tampak ${unit.name}`}
-              className="aspect-[4/3] w-full object-cover"
-            />
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src={unit.image}
+                alt={`Tampak ${unit.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
 
           <Reveal index={1}>
@@ -184,9 +190,11 @@ export default async function UnitDetailPage({
                   href={`/tipe/${unitSlug(o.name)}`}
                   className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-card"
                 >
-                  <img
+                  <Image
                     src={o.image}
                     alt={o.name}
+                    width={96}
+                    height={80}
                     className="h-20 w-24 flex-shrink-0 rounded-xl object-cover"
                   />
                   <div className="flex-1">

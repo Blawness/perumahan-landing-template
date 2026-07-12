@@ -40,6 +40,37 @@ async function goto(page: Page, route: string) {
   return res;
 }
 
+/**
+ * Submitting the lead form has two waits worth being explicit about:
+ *
+ * 1. The button ships disabled and an effect enables it once the island
+ *    hydrates, so `toBeEnabled` is what proves React's handler is attached.
+ * 2. The form sits inside <Reveal>, which transforms it for 0.6s as it enters
+ *    the viewport. Clicking mid-transition lets the browser hit-test against a
+ *    stale position and swallow the click, so wait until the button stops
+ *    moving.
+ */
+async function submitLeadForm(page: Page) {
+  const submit = page.getByRole("button", { name: /Kirim via WhatsApp/ });
+  await expect(submit).toBeEnabled();
+
+  let previous = "";
+  await expect
+    .poll(
+      async () => {
+        const box = await submit.boundingBox();
+        const current = box ? `${Math.round(box.x)},${Math.round(box.y)}` : "";
+        const settled = current !== "" && current === previous;
+        previous = current;
+        return settled;
+      },
+      { message: "submit button never stopped moving", timeout: 5_000 },
+    )
+    .toBe(true);
+
+  await submit.click();
+}
+
 test.describe("Landing template — smoke + flows", () => {
   for (const route of ROUTES) {
     test(`route ${route} renders without console/page errors`, async ({
@@ -83,7 +114,7 @@ test.describe("Landing template — smoke + flows", () => {
     await page.getByRole("option").first().click();
 
     const popupPromise = context.waitForEvent("page", { timeout: 8_000 });
-    await page.getByRole("button", { name: /Kirim via WhatsApp/ }).click();
+    await submitLeadForm(page);
     const popup = await popupPromise;
     await expect(popup).toHaveURL(/wa\.me|api\.whatsapp\.com/);
     expect(popup.url()).toContain("Budi");
@@ -91,10 +122,16 @@ test.describe("Landing template — smoke + flows", () => {
   });
 
   test("floating WhatsApp button is present site-wide", async ({ page }) => {
-    await goto(page, "/");
-    await expect(
-      page.locator('a[href*="wa.me"], a[href*="api.whatsapp.com"]').first(),
-    ).toBeVisible();
+    // Target the floating button itself: a bare `wa.me` selector also matches
+    // the header pill, which is deliberately hidden below the sm breakpoint.
+    for (const route of ROUTES) {
+      await goto(page, route);
+      // getByRole would also match the header pill, which carries the same
+      // accessible name; only the floating button has the aria-label.
+      const floating = page.getByLabel("Chat WhatsApp");
+      await expect(floating, `floating WA button on ${route}`).toBeVisible();
+      await expect(floating).toHaveAttribute("href", /wa\.me/);
+    }
   });
 
   test("gallery lightbox opens on image click", async ({ page }) => {
@@ -121,7 +158,57 @@ test.describe("Landing template — smoke + flows", () => {
   });
 });
 
+test.describe("Lead form validation", () => {
+  test("blocks an empty submit and reports every field", async ({ page }) => {
+    await goto(page, "/kontak");
+    await submitLeadForm(page);
+    await expect(page.getByText("Nama wajib diisi.")).toBeVisible();
+    await expect(
+      page.getByText("No. HP tidak valid (min. 9 digit)."),
+    ).toBeVisible();
+    await expect(page.getByText("Pilih tipe unit.")).toBeVisible();
+  });
+
+  test("rejects a phone number that is too short", async ({ page }) => {
+    await goto(page, "/kontak");
+    await page.fill('input[placeholder="cth. Budi Santoso"]', "Budi");
+    await page.fill('input[placeholder="cth. 081234567890"]', "0812");
+    await submitLeadForm(page);
+    await expect(
+      page.getByText("No. HP tidak valid (min. 9 digit)."),
+    ).toBeVisible();
+  });
+});
+
 test.describe("UI/UX regressions", () => {
+  /* These drive specific viewports, so they only need to run once — the
+     cross-browser projects cover the real user flows above instead. */
+  // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a fixtures object pattern here, even with no fixture used.
+  test.beforeEach(({}, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "chromium",
+      "viewport-driven checks run on the desktop chromium project only",
+    );
+  });
+
+  test("images are served through the Next image optimizer", async ({
+    page,
+  }) => {
+    // Regression: raw <img> tags pointed straight at Unsplash, shipping
+    // unoptimized full-size JPEGs and making the site depend on a third-party
+    // CDN at render time.
+    await goto(page, "/");
+    await page.waitForTimeout(2_000);
+    const unoptimized = await page
+      .locator("img")
+      .evaluateAll((els) =>
+        els
+          .map((i) => (i as HTMLImageElement).currentSrc)
+          .filter((src) => src && !src.includes("/_next/image")),
+      );
+    expect(unoptimized).toEqual([]);
+  });
+
   test("no placeholder or empty links ship to production", async ({ page }) => {
     for (const route of ROUTES) {
       await goto(page, route);
@@ -140,16 +227,22 @@ test.describe("UI/UX regressions", () => {
   test("all images resolve (no broken assets)", async ({ page }) => {
     for (const route of ROUTES) {
       await goto(page, route);
-      await page.waitForTimeout(2_000);
-      const broken = await page.locator("img").evaluateAll((els) =>
-        els
-          .filter((img) => {
-            const i = img as HTMLImageElement;
-            return i.complete && i.naturalWidth === 0;
-          })
-          .map((i) => (i as HTMLImageElement).currentSrc),
-      );
-      expect(broken, `broken images on ${route}`).toEqual([]);
+      // Poll rather than sleep: in dev the image optimizer transcodes on
+      // demand, so a fixed wait is a race under parallel workers.
+      await expect
+        .poll(
+          () =>
+            page.locator("img").evaluateAll((els) =>
+              els
+                .filter((img) => {
+                  const i = img as HTMLImageElement;
+                  return i.complete && i.naturalWidth === 0;
+                })
+                .map((i) => (i as HTMLImageElement).currentSrc),
+            ),
+          { message: `broken images on ${route}`, timeout: 20_000 },
+        )
+        .toEqual([]);
     }
   });
 

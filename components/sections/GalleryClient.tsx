@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import * as React from "react";
 import type { z } from "zod";
 import {
@@ -107,7 +108,12 @@ export function GalleryClient({
             onClick={() => openLightbox(i)}
             className="gallery-tile"
           >
-            <img src={thumbUrl(img.id)} alt={img.alt} loading="lazy" />
+            <Image
+              src={thumbUrl(img.id)}
+              alt={img.alt}
+              fill
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            />
             <span className="gallery-overlay">
               <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-700 text-primary">
                 {img.type}
@@ -154,9 +160,12 @@ export function GalleryClient({
           </button>
           {current ? (
             <figure className="max-w-4xl">
-              <img
+              <Image
                 src={fullUrl(current.id)}
                 alt={current.alt}
+                width={1400}
+                height={933}
+                sizes="(min-width: 1024px) 56rem, 100vw"
                 className="max-h-[80vh] w-full rounded-2xl object-contain shadow-card"
               />
               <figcaption className="mt-3 text-center text-sm text-white/80">

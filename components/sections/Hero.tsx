@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CountUp } from "@/components/site/CountUp";
 import { HeroParallax } from "@/components/site/HeroParallax";
@@ -110,11 +111,13 @@ export function Hero(): React.ReactElement {
           <Reveal className="hidden lg:block" index={2}>
             <div className="float-card ml-auto w-full max-w-sm">
               <div className="glass-card overflow-hidden rounded-3xl">
-                <div className="relative">
-                  <img
+                <div className="relative h-44">
+                  <Image
                     src={featured.image}
                     alt={`Tipe ${featured.name}`}
-                    className="h-44 w-full object-cover"
+                    fill
+                    sizes="24rem"
+                    className="object-cover"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-700 text-white shadow-soft">
                     Tipe Terpopuler
