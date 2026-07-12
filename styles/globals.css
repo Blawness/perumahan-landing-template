@@ -886,6 +886,149 @@ select:focus-visible,
   font-style: italic;
 }
 
+/* =====================================================================
+   POLISH ENHANCEMENTS — depth, atmosphere, refined composition
+   ===================================================================== */
+
+/* Soft atmospheric depth tint applied to alternating sections */
+.bg-depth {
+  background-color: var(--color-base);
+  background-image:
+    radial-gradient(
+      55% 45% at 88% 0%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      50% 50% at 0% 100%,
+      color-mix(in srgb, var(--color-primary) 10%, transparent),
+      transparent 62%
+    );
+}
+
+/* Refined section rhythm wrapper */
+.section-shell {
+  position: relative;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 1024px) {
+  .section-shell {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+/* Decorative vertical rule used beside section eyebrows */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow-rule::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+}
+
+/* Numbered index chip for process / editorial lists */
+.step-index {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+  opacity: 0.85;
+}
+
+/* Pill / chip used for floating meta */
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  backdrop-filter: blur(6px);
+}
+
+/* Glass card (used in hero feature + CTAs) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px -28px rgba(20, 51, 40, 0.55);
+}
+
+/* Floating preview card entrance */
+.float-card {
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* FAQ accordion (native <details>) polish */
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item > summary:hover {
+  color: var(--color-primary);
+}
+.faq-item .faq-icon {
+  flex-shrink: 0;
+  height: 1.75rem;
+  width: 1.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease;
+}
+.faq-item[open] > summary .faq-icon {
+  transform: rotate(45deg);
+  background: var(--color-accent);
+  color: #fff;
+}
+.faq-item .faq-body {
+  padding: 0 0 1.35rem;
+  color: var(--color-muted);
+  max-width: 60ch;
+  line-height: 1.7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

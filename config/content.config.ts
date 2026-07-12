@@ -220,6 +220,30 @@ export const whatsappMessagesSchema = z.object({
   contact: z.string(),
 });
 
+export const processStepSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+});
+
+export const processSchema = z.object({
+  eyebrow: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  steps: z.array(processStepSchema),
+});
+
+export const faqItemSchema = z.object({
+  question: z.string(),
+  answer: z.string(),
+});
+
+export const faqSchema = z.object({
+  eyebrow: z.string(),
+  title: z.string(),
+  subtitle: z.string(),
+  items: z.array(faqItemSchema),
+});
+
 /* ---------- Root schema ---------- */
 
 export const contentSchema = z.object({
@@ -245,6 +269,8 @@ export const contentSchema = z.object({
   testimonials: testimonialsSchema,
   cta: ctaSchema,
   trustMarquee: trustMarqueeSchema,
+  process: processSchema,
+  faq: faqSchema,
   footer: footerSchema,
   contact: contactSchema,
   whatsapp: whatsappMessagesSchema,
@@ -604,6 +630,67 @@ export const content: SiteContent = contentSchema.parse({
       { icon: "star", label: "Rating 4.9 / 5.0" },
     ],
   },
+  process: {
+    eyebrow: "Alur Pembelian",
+    title: "Cara mudah jadi penghuni Anara.",
+    subtitle:
+      "Proses transparan, dibimbing tim marketing dari survey pertama hingga kunci rumah di tangan.",
+    steps: [
+      {
+        title: "Survey Lokasi",
+        description:
+          "Jadwalkan kunjungan ke cluster bersama tim marketing. Lihat unit, fasilitas, dan lingkungan secara langsung.",
+      },
+      {
+        title: "Pilih Tipe Unit",
+        description:
+          "Tentukan tipe yang pas untuk keluarga. Cek ketersediaan, spesifikasi, dan simulasikan cicilan KPR.",
+      },
+      {
+        title: "Ajukan KPR",
+        description:
+          "Tim kami dampingi pengajuan ke bank mitra (BCA, Mandiri, BNI, BTN, BSI) hingga approval.",
+      },
+      {
+        title: "Serah Terima",
+        description:
+          "Lengkapi berita acara & legalitas (SHM/HGB, IMB-PBG), lalu kunci rumah resmi milik Anda.",
+      },
+    ],
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Pertanyaan yang sering ditanyakan.",
+    subtitle:
+      "Belum yakin? Tim marketing siap bantu lewat WhatsApp kapan saja.",
+    items: [
+      {
+        question: "Apakah unit sudah dilengkapi legalitas lengkap?",
+        answer:
+          "Ya. Setiap unit memiliki sertifikat SHM/HGB dan IMB/PBG (Persetujuan Bangunan Gedung). Legalitas 100% aman dan bisa dicek ke notaris.",
+      },
+      {
+        question: "Berapa DP minimum yang diperlukan?",
+        answer:
+          "DP mulai 10% dari harga unit, dengan tenor KPR hingga 20 tahun. Gunakan kalkulator KPR kami untuk estimasi cicilan bulanan.",
+      },
+      {
+        question: "Apakah bisa beli untuk investasi, bukan huni?",
+        answer:
+          "Tentu. Banyak pembeli menjadikan Anara sebagai investasi karena lokasi strategis dekat tol dan tren kenaikan harga area Bekasi Selatan.",
+      },
+      {
+        question: "Bank apa saja yang bekerjasama untuk KPR?",
+        answer:
+          "Kami bermitra dengan BCA, Mandiri, BNI, BTN, dan BSI. Tim marketing akan bantu proses pengajuan hingga disetujui.",
+      },
+      {
+        question: "Apakah ada promo untuk tahap 1?",
+        answer:
+          "Ya, tersedia promo DP ringan khusus tahap 1 dengan kuota terbatas. Chat WhatsApp kami untuk info terbaru.",
+      },
+    ],
+  },
   footer: {
     about:
       "Cluster hunian asri & modern di Bekasi Selatan. Legalitas lengkap, cicilan KPR terjangkau.",
@@ -616,6 +703,7 @@ export const content: SiteContent = contentSchema.parse({
           { label: "Simulasi KPR", href: "#kpr" },
           { label: "Galeri & Denah", href: "#galeri" },
           { label: "Fasilitas", href: "#fasilitas" },
+          { label: "FAQ", href: "#faq" },
         ],
       },
     ],
@@ -647,6 +735,7 @@ export const content: SiteContent = contentSchema.parse({
       { label: "Simulasi KPR", href: "#kpr" },
       { label: "Galeri", href: "#galeri" },
       { label: "Fasilitas", href: "#fasilitas" },
+      { label: "FAQ", href: "#faq" },
     ],
     floatingButtonLabel: "Chat WA",
   },

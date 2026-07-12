@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { content } from "@/config/content.config";
+import { unitSlug } from "@/lib/slug";
 import {
   buildInterestLink,
   buildUnitInquiryMessage,
@@ -53,7 +55,14 @@ export function UnitTypes(): React.ReactElement {
                 </div>
                 <div className="p-6">
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-display text-2xl font-700">{u.name}</h3>
+                    <h3 className="font-display text-2xl font-700">
+                      <Link
+                        href={`/tipe/${unitSlug(u.name)}`}
+                        className="transition-colors hover:text-primary"
+                      >
+                        {u.name}
+                      </Link>
+                    </h3>
                     <span className="text-xs font-600 text-muted">
                       {u.rooms}
                     </span>
@@ -68,6 +77,13 @@ export function UnitTypes(): React.ReactElement {
                     </p>
                     <p className="price">{u.priceFrom}</p>
                   </div>
+                  <Link
+                    href={`/tipe/${unitSlug(u.name)}`}
+                    className="mt-3 inline-flex items-center gap-1 text-sm font-600 text-primary transition-colors hover:text-accent"
+                  >
+                    Lihat detail unit
+                    <Icon name="arrow-right" className="h-4 w-4" />
+                  </Link>
                   {soldout ? (
                     <Button
                       variant="soldout"
