@@ -10,6 +10,7 @@ import { unitSlug } from "@/lib/slug";
 import {
   buildInterestLink,
   buildUnitInquiryMessage,
+  buildWaitlistMessage,
   buildWhatsAppLink,
 } from "@/lib/whatsapp";
 
@@ -28,6 +29,7 @@ export async function generateMetadata({
   return {
     title: `${unit.name} — ${content.project.name}`,
     description: unit.description,
+    alternates: { canonical: `/tipe/${slug}` },
   };
 }
 
@@ -43,11 +45,17 @@ export default async function UnitDetailPage({
   const soldout = unit.status === "soldout";
   const inquiryHref = buildWhatsAppLink(
     content.contact.whatsappNumber,
-    buildUnitInquiryMessage({
-      projectShortName: content.project.shortName,
-      unitType: unit.name,
-      priceFrom: unit.priceFrom,
-    }),
+    soldout
+      ? buildWaitlistMessage({
+          projectShortName: content.project.shortName,
+          unitType: unit.name,
+          priceFrom: unit.priceFrom,
+        })
+      : buildUnitInquiryMessage({
+          projectShortName: content.project.shortName,
+          unitType: unit.name,
+          priceFrom: unit.priceFrom,
+        }),
   );
   const surveyHref = buildInterestLink(
     content.contact.whatsappNumber,

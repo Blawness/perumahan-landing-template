@@ -151,9 +151,11 @@ export function MortgageCalculator(): React.ReactElement {
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-white/70">Total bayar (pokok)</span>
+                    <span className="text-white/70">
+                      Total bayar (DP + cicilan)
+                    </span>
                     <span className="font-700">
-                      {formatRp(result.totalPrincipal)}
+                      {formatRp(result.totalBayar)}
                     </span>
                   </div>
                 </div>

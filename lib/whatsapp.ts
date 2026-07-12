@@ -55,6 +55,19 @@ export function buildUnitInquiryMessage(params: {
 }
 
 /**
+ * Build a waitlist enquiry for a sold-out unit type (used by UnitTypes cards
+ * and the unit detail page).
+ */
+export function buildWaitlistMessage(params: {
+  projectShortName: string;
+  unitType: string;
+  priceFrom: string;
+}): string {
+  const { projectShortName, unitType, priceFrom } = params;
+  return `Halo ${projectShortName}, tipe ${unitType} (dari ${priceFrom}) sudah habis terjual. Boleh saya daftarkan ke waitlist / info unit pengganti?`;
+}
+
+/**
  * Fill a message template containing `{short}` / `{name}` placeholders
  * with the project's short name and full name.
  */

@@ -11,6 +11,7 @@ import { buildInterestLink } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: `Kontak — ${content.project.name}`,
   description: content.cta.description,
+  alternates: { canonical: "/kontak" },
 };
 
 export default function KontakPage(): React.ReactElement {

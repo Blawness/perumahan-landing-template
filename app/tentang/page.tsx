@@ -8,6 +8,7 @@ import { content } from "@/config/content.config";
 export const metadata: Metadata = {
   title: `Tentang Developer — ${content.project.name}`,
   description: content.footer.about,
+  alternates: { canonical: "/tentang" },
 };
 
 export default function TentangPage(): React.ReactElement {

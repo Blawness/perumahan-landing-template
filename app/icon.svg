@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Anara</title>
+  <rect width="64" height="64" rx="14" fill="#1d4d3e" />
+  <path
+    d="M32 12c-8 2-15 9-13 22 1 5 4 9 9 12 6-1 11-5 13-11 2-7 1-14-9-23z"
+    fill="#f7f3ec"
+  />
+  <path
+    d="M22 44c5-9 12-16 19-25"
+    fill="none"
+    stroke="#c96f4a"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>

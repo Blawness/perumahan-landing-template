@@ -25,10 +25,18 @@ export const env = createEnv({
       .string()
       .url()
       .describe("Google Maps iframe embed URL for the project location."),
+    NEXT_PUBLIC_SITE_URL: z
+      .string()
+      .url()
+      .optional()
+      .describe(
+        "Absolute production URL of the site (no trailing slash). Used for canonical URLs, sitemap, robots and OpenGraph image URLs.",
+      ),
   },
   runtimeEnv: {
     NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
     NEXT_PUBLIC_MAPS_EMBED_URL: process.env.NEXT_PUBLIC_MAPS_EMBED_URL,
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   },
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });

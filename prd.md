@@ -3,8 +3,8 @@
 **Version:** 1.1
 **Date:** 2026-07-12
 **Author:** Yudha
-**Status:** Draft
-**Changelog:** v1.1 — Tech Stack (§5) realigned to Vorca Studio's mandatory default stack (`docs/vorca-default-stack.md`): Drizzle/Neon/Better Auth/next-safe-action marked as reserved-not-used-in-v1, added Zod + React Hook Form for the lead form, added Biome + `@t3-oss/env-nextjs`.
+**Status:** Ready (minimal)
+**Changelog:** v1.1 — Tech Stack (§5) realigned to Vorca Studio's mandatory default stack (`docs/vorca-default-stack.md`): Drizzle/Neon/Better Auth/next-safe-action marked as reserved-not-used-in-v1, added Zod + React Hook Form for the lead form, added Biome + `@t3-oss/env-nextjs`. v1.2 — Resolved §9 Open Questions with minimal/lazy defaults: placeholder pricing, 1 Vercel project per client, WA-only lead form (no backend), reuse template for sales page. Status set to Ready (minimal).
 
 ---
 
@@ -168,12 +168,12 @@ perumahan-landing-template/
 
 ---
 
-## 9. Open Questions
+## 9. Open Questions (Resolved — Minimal Defaults)
 
-- [ ] Pricing for each tier (Template Only vs Template + Setup) — needs a number before this goes on vorcastudio.com
-- [ ] Hosting model: one Vercel project per client (isolated, easier custom domain) vs single multi-tenant deployment with subdomain routing?
-- [ ] Does the WhatsApp-only lead form need a lightweight backend later (Drizzle + Neon table, per Vorca's default stack) to avoid losing leads if the client's browser blocks the WA redirect? If yes, v2 also activates Better Auth (client dashboard) and next-safe-action (server-side lead write).
-- [ ] Should the sales landing page for this product itself (on vorcastudio.com) be built using this same template pattern, or fully custom?
+- [x] **Pricing for each tier** — Placeholder (tune later): Template Only ≈ Rp2jt, Template + Setup ≈ Rp7jt. Final numbers before listing on vorcastudio.com.
+- [x] **Hosting model** — One Vercel project per client (isolated, easiest custom-domain setup; no multi-tenant routing needed in v1).
+- [x] **Lead form backend** — WA-only redirect retained; no Drizzle/Neon/Better Auth/next-safe-action in v1. Revisit only if WA-redirect lead loss becomes a real problem (then activates v2 backend + client dashboard).
+- [x] **Sales landing page** — Reuse this same template pattern (one pola for product + client pages), not a separate custom build.
 
 ---
 

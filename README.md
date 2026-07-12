@@ -38,13 +38,15 @@ pnpm start        # serve production build
 pnpm check        # Biome lint + format (with --write autofix)
 pnpm lint         # Biome check (no write)
 pnpm format       # Biome format --write
+pnpm test:e2e     # Playwright smoke + flow tests (needs `pnpm dev` or it starts its own)
 ```
 
-Copy `.env.example` to `.env.local` and set the two client-specific values:
+Copy `.env.example` to `.env.local` and set the client-specific values:
 
 ```bash
 NEXT_PUBLIC_WHATSAPP_NUMBER=6281234567890          # intl format, digits only
 NEXT_PUBLIC_MAPS_EMBED_URL=https://www.google.com/maps?q=...&output=embed
+NEXT_PUBLIC_SITE_URL=https://your-domain.com       # absolute prod URL (canonical, sitemap, robots, OG)
 ```
 
 ## Customizing for a new client

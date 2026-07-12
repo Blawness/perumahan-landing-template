@@ -8,6 +8,7 @@ import { content } from "@/config/content.config";
 export const metadata: Metadata = {
   title: `Simulasi KPR — ${content.project.name}`,
   description: content.kpr.note,
+  alternates: { canonical: "/kpr" },
 };
 
 export default function KprPage(): React.ReactElement {

@@ -68,10 +68,11 @@ export function CtaForm(): React.ReactElement {
       }),
     );
     setSent(true);
-    window.setTimeout(() => {
-      window.open(link, "_blank", "noopener");
-      setSent(false);
-    }, 600);
+    // Open synchronously inside the submit (user-gesture) handler so popup
+    // blockers don't suppress it; fall back to navigation if blocked.
+    const win = window.open(link, "_blank", "noopener");
+    if (!win) window.location.href = link;
+    window.setTimeout(() => setSent(false), 2500);
   }
 
   const chatHref = buildWhatsAppLink(

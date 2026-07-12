@@ -2,6 +2,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading, SectionShell } from "@/components/site/SectionShell";
 import { Icon } from "@/components/ui/icon";
 import { content } from "@/config/content.config";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 export function Faq(): React.ReactElement {
   const { faq } = content;
@@ -44,7 +45,6 @@ export function Faq(): React.ReactElement {
 }
 
 function buildFaqCtaHref(): string {
-  const number = content.contact.whatsappNumber;
   const text = `Halo ${content.project.shortName}, saya mau tanya beberapa hal tentang ${content.project.name}.`;
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return buildWhatsAppLink(content.contact.whatsappNumber, text);
 }

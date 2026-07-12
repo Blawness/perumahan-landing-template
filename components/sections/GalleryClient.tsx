@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import type { z } from "zod";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import type {
   galleryFilterSchema,
@@ -38,6 +43,11 @@ export function GalleryClient({
     [active, images],
   );
 
+  // Keep the latest open/visible state in a ref so the keydown listener can be
+  // attached once and still read fresh data when the filter changes.
+  const stateRef = React.useRef({ open, length: visible.length });
+  stateRef.current = { open, length: visible.length };
+
   const openLightbox = (i: number) => {
     setIndex(i);
     setOpen(true);
@@ -47,19 +57,30 @@ export function GalleryClient({
     setOpen(false);
     document.body.style.overflow = "";
   };
-  const next = () => setIndex((i) => (i + 1) % visible.length);
-  const prev = () => setIndex((i) => (i - 1 + visible.length) % visible.length);
+  const next = () => setIndex((i) => (i + 1) % stateRef.current.length);
+  const prev = () =>
+    setIndex(
+      (i) => (i - 1 + stateRef.current.length) % stateRef.current.length,
+    );
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: keyboard handler intentionally reads the latest open/index state
+  // biome-ignore lint/correctness/useExhaustiveDependencies: next/prev read the latest state via stateRef, so the listener is attached once
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!open) return;
+      if (!stateRef.current.open) return;
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, visible.length]);
+  }, []);
+
+  // Always release the body scroll lock if the lightbox unmounts while open
+  // (e.g. navigating away via a link inside it).
+  React.useEffect(() => {
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
 
   const current = visible[index];
 
@@ -104,6 +125,9 @@ export function GalleryClient({
           <DialogTitle className="sr-only">
             {current ? `${current.type} — ${current.alt}` : "Galeri"}
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            Gunakan panah kiri/kanan untuk navigasi, Esc untuk menutup.
+          </DialogDescription>
           <button
             type="button"
             onClick={closeLightbox}

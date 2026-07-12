@@ -14,7 +14,10 @@
       "!**/public",
       "!**/.vercel",
       "!**/mockup",
-      "!**/pnpm-lock.yaml"
+      "!**/pnpm-lock.yaml",
+      "!**/test-results",
+      "!**/playwright-report",
+      "!**/blob-report"
     ]
   },
   "formatter": {

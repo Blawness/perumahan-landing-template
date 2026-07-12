@@ -19,7 +19,8 @@ export interface KprResult {
   dpAmount: number;
   principal: number;
   monthly: number;
-  totalPrincipal: number;
+  /** total out-of-pocket over the full tenor: DP + all monthly payments */
+  totalBayar: number;
 }
 
 export function computeKpr(input: KprInput): KprResult {
@@ -45,7 +46,7 @@ export function computeKpr(input: KprInput): KprResult {
     dpAmount,
     principal,
     monthly,
-    totalPrincipal: principal,
+    totalBayar: dpAmount + monthly * n,
   };
 }
 
